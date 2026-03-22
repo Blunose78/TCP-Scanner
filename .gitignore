@@ -1,0 +1,14 @@
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+env/
+.env
+
+# Testing
+.pytest_cache/
+
+# Data and Logs
+*.json
+*.log
