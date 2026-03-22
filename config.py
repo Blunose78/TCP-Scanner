@@ -37,18 +37,18 @@ TIMESTAMP_FORMAT = "%Y-%m-%d_%H-%M-%S"
 LOG_FILE = "scanner_server.log"
 LOG_FORMAT = "%(asctime)s [%(levelname)s] %(threadName)s: %(message)s"
 
-# --- EMAIL EXPORT CONFIGURATION ---
-# Toggle this to False to securely disable emails without crashing the app
+# --- AWS SES EMAIL CONFIGURATION ---
+# Toggle this to False to disable emails (e.g., during local testing)
 ENABLE_EMAIL_NOTIFICATIONS = True
 
-# Standard SMTP Relay (e.g., localhost for EC2 internal Postfix, or smtp.gmail.com)
-SMTP_HOST = "localhost"
-SMTP_PORT = 25 # typically 587 for TLS, 465 for SSL, or 25 for local unencrypted relay
+# Standard AWS Region where your SES identities are verified
+SES_AWS_REGION = "us-east-1"
 
-# Leave blank if using a local unauthenticated relay
-SMTP_USERNAME = ""
-SMTP_PASSWORD = ""
+# The email address authorized in AWS SES to send outbound alerts
+SES_SENDER_EMAIL = "scanner-daemon@yourdomain.com"
 
-# Required Addresses
-EMAIL_SENDER = "scanner-daemon@yourdomain.com"
-EMAIL_RECIPIENT = "admin@yourdomain.com"
+# A list of operators or ingestion monitors who should receive the batch payload
+SES_RECIPIENT_EMAILS = [
+    "admin@yourdomain.com",
+    "warehouse@yourdomain.com"
+]
