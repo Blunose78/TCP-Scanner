@@ -36,3 +36,19 @@ TIMESTAMP_FORMAT = "%Y-%m-%d_%H-%M-%S"
 # --- LOGGING SETTINGS ---
 LOG_FILE = "scanner_server.log"
 LOG_FORMAT = "%(asctime)s [%(levelname)s] %(threadName)s: %(message)s"
+
+# --- EMAIL EXPORT CONFIGURATION ---
+# Toggle this to False to securely disable emails without crashing the app
+ENABLE_EMAIL_NOTIFICATIONS = True
+
+# Standard SMTP Relay (e.g., localhost for EC2 internal Postfix, or smtp.gmail.com)
+SMTP_HOST = "localhost"
+SMTP_PORT = 25 # typically 587 for TLS, 465 for SSL, or 25 for local unencrypted relay
+
+# Leave blank if using a local unauthenticated relay
+SMTP_USERNAME = ""
+SMTP_PASSWORD = ""
+
+# Required Addresses
+EMAIL_SENDER = "scanner-daemon@yourdomain.com"
+EMAIL_RECIPIENT = "admin@yourdomain.com"

@@ -14,6 +14,7 @@ import uuid
 import logging
 from datetime import datetime
 from config import TIMESTAMP_FORMAT
+from notifier import send_csv_email
 
 logger = logging.getLogger("IngotServer")
 
@@ -57,6 +58,10 @@ def save_scan_results(container, barcodes, start_time, end_time):
             json.dump(data, json_file, indent=4)
         # Log success
         logger.info(f"DATA PERSISTED: {json_filename}")
+        
+        # Immediately generate the CSV attachment and email it to the configured recipient
+        send_csv_email(data)
+        
     except Exception as e:
         # Critical failure: session data must be manually recovered from logs if this fails
         logger.error(f"DATA PERSISTENCE FAILURE: {e}")
