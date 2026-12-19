@@ -1,0 +1,5 @@
+# Agent operating contract
+
+## Owner directive — local-first, verification by exception (2026-12-20)
+
+Design meaningful, criterion-linked tests upfront, including negative and boundary cases. Prefer authorised local ACP compute for implementation, tests, builds and mechanical checks; use hosted compute only when justified and authorised. Accept trustworthy passing evidence tied to the exact tested revision, commands, environment and acceptance criteria; do not routinely rerun tests or inspect code already covered by adequate tests. Review changed tests/oracles, uncovered criteria, material security/architecture risks, failed or inconsistent evidence, and changed inputs/environment. Run focused checks during iteration and mandatory suites at integration boundaries; never waive required CI, safety, independent acceptance or release/deployment gates. Record evidence once and reuse it. Keep prompts and retrieved context task-specific. This supersedes generic duplicate-review requirements, not specific mandatory gates. No new spend or operational authority.
